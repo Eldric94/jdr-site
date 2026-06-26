@@ -1,0 +1,27 @@
+<h1>🎒 Inventaire</h1>
+
+{% for item in items %}
+    <div style="border:1px solid black; padding:10px; margin:10px;">
+        
+        <h3>{{ item.objet.nom }}</h3>
+
+        <p>{{ item.objet.description }}</p>
+
+        <p>Quantité : {{ item.quantite }}</p>
+
+    </div>
+{% endfor %}
+
+{% for item in inventaire %}
+    <div style="border:1px solid black; padding:10px; margin:10px;">
+
+        <h3>{{ item.objet.nom }}</h3>
+        <p>{{ item.objet.description }}</p>
+        <p>Quantité : {{ item.quantite }}</p>
+
+        <a href="{% url 'vendre_objet' item.id %}">
+            🏷️ Vendre
+        </a>
+
+    </div>
+{% endfor %}

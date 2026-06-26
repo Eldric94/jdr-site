@@ -1,0 +1,103 @@
+<h1>
+🏷️ Mettre un objet en vente
+</h1>
+
+
+<a href="{% url 'shop_joueurs' %}">
+Retour marché
+</a>
+
+
+
+<form method="post">
+
+{% csrf_token %}
+
+
+
+<label>
+Objet :
+</label>
+
+
+<select name="inventaire">
+
+
+{% for item in inventaire %}
+
+<option value="{{ item.id }}">
+
+{{ item.objet.nom }}
+(x{{ item.quantite }})
+
+</option>
+
+
+{% endfor %}
+
+
+</select>
+
+
+
+<br><br>
+
+
+
+<label>
+Prix :
+</label>
+
+
+<input 
+type="number"
+name="prix"
+required
+>
+
+
+
+<br><br>
+
+
+
+<label>
+Quantité :
+</label>
+
+
+<input
+type="number"
+name="quantite"
+min="1"
+required
+>
+
+
+
+<br><br>
+
+
+
+<label>
+Description :
+</label>
+
+
+<br>
+
+
+<textarea name="description"></textarea>
+
+
+
+<br><br>
+
+
+<button>
+💰 Mettre en vente
+</button>
+
+
+
+</form>

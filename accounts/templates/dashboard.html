@@ -1,0 +1,38 @@
+<h1>🎮 Dashboard joueur</h1>
+<p>Bienvenue dans ton espace, missionaire de la chancelière impériale 🎮</p>
+{% if personnage %}
+    <h2>{{ personnage.nom }}</h2>
+    <p>Race : {{ personnage.race }}</p>
+    <p>Classe : {{ personnage.classe }}</p>
+    <p>Description : {{ personnage.description }}</p>
+{% else %}
+    <p>Aucun personnage assigné</p>
+{% endif %}
+
+<h3>🎒 Inventaire</h3>
+
+{% if inventaire %}
+    <ul>
+        {% for item in inventaire %}
+            <li>{{ item.objet.nom }} (x1)</li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>Inventaire vide</p>
+{% endif %}
+
+💰 Fortune<br>
+
+Khelt(s) de platine : {{ argent.platine }}<br>
+Khelt(s) d'or : {{ argent.or }}<br>
+Khelt(s) d'argent : {{ argent.argent }}<br>
+Khelt(s) de bronze : {{ argent.bronze }}<br>
+
+<title>{% block title %}L'Empire de Solutrée{% endblock %}</title>
+
+<a href="/shop/">
+    🛒 Aller au shop
+</a>
+
+<br><br> 
+<a href="/accounts/logout/">Se déconnecter</a>

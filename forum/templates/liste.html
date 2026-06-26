@@ -1,0 +1,15 @@
+<h1>🗣️ Forum</h1>
+
+<a href="{% url 'creer_sujet' %}">➕ Nouveau sujet</a>
+
+<hr>
+
+{% for sujet in sujets %}
+    <div>
+        <a href="{% url 'detail_sujet' sujet.id %}">
+            <h3>{{ sujet.titre }}</h3>
+        </a>
+        <small>par {{ sujet.createur.username }}</small>
+    </div>
+    <hr>
+{% endfor %}

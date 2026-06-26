@@ -1,0 +1,19 @@
+<h1>🏷️ Vendre un objet</h1>
+
+<h3>{{ item.objet.nom }}</h3>
+
+<p>{{ item.objet.description }}</p>
+
+<form method="post">
+    {% csrf_token %}
+
+    <label>Prix :</label>
+    <input type="number" name="prix" required>
+
+    <label>Quantité :</label>
+    <input type="number" name="quantite" min="1" max="{{ item.quantite }}" required>
+
+    <button type="submit">
+        💰 Mettre en vente
+    </button>
+</form>

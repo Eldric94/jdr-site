@@ -1,0 +1,78 @@
+<h1>
+🛒 Marché des joueurs
+</h1>
+
+
+<a href="{% url 'shop' %}">
+⬅️ Retour boutique
+</a>
+
+
+<br><br>
+
+
+<a href="{% url 'mettre_en_vente' %}">
+➕ Mettre un objet en vente
+</a>
+
+
+
+<hr>
+
+
+
+{% for v in ventes %}
+
+
+<div style="border:1px solid black;padding:15px;margin:10px;">
+
+
+<h2>
+{{ v.objet.nom }}
+</h2>
+
+
+<p>
+{{ v.description }}
+</p>
+
+
+<p>
+Quantité :
+{{ v.quantite }}
+</p>
+
+
+<p>
+Prix :
+{{ v.prix }} khelts
+</p>
+
+
+<p>
+Vendeur :
+{{ v.vendeur }}
+</p>
+
+
+
+<a href="{% url 'acheter_vente' v.id %}">
+Acheter
+</a>
+
+
+
+</div>
+
+
+
+{% empty %}
+
+
+<p>
+Aucune vente actuellement.
+</p>
+
+
+
+{% endfor %}

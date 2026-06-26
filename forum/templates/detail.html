@@ -1,0 +1,26 @@
+<h1>{{ sujet.titre }}</h1>
+
+<p>Créé par {{ sujet.createur.username }}</p>
+
+<hr>
+
+<h3>💬 Messages</h3>
+
+{% for message in messages %}
+    <div style="border:1px solid black; margin:10px; padding:10px;">
+        <b>{{ message.auteur.username }}</b>
+        <p>{{ message.contenu }}</p>
+    </div>
+{% endfor %}
+
+<hr>
+
+<h3>✍️ Répondre</h3>
+
+<form method="post">
+    {% csrf_token %}
+
+    <textarea name="contenu" required></textarea><br>
+
+    <button type="submit">Envoyer</button>
+</form>
